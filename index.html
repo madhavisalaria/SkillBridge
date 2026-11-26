@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opportunity Radar | AI Student Career & Opportunity Platform</title>
+  <meta name="description" content="Discover hackathons, internships, jobs, scholarships, language concept mock tests, and AI developer roadmaps inspired by roadmap.sh.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       STARTING LANDING PAGE (SkillBridge Opportunity Radar)
+       ========================================== -->
+  <div id="landing-page" class="landing-page-container">
+    <!-- Sticky Landing Header -->
+    <header class="landing-navbar">
+      <div class="landing-nav-container">
+        <div class="landing-brand" onclick="UI.navigateTo('landing')">
+          <div class="landing-brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <span class="landing-brand-name">SkillBridge</span>
+          <span class="landing-brand-badge">OPPORTUNITY RADAR</span>
+        </div>
+
+        <nav class="landing-nav-links">
+          <a href="#how-it-works" class="landing-nav-item">How It Works</a>
+          <a href="#radar-engine" class="landing-nav-item">Radar Engine</a>
+          <a href="#" class="landing-nav-item" onclick="UI.scrollToOpportunityFeatures(); return false;">Opportunities</a>
+          <a href="#" class="landing-nav-item landing-admin-link" id="landing-admin-link" onclick="UI.openAdminLogin(); return false;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-right: 4px;">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            Admin Portal
+          </a>
+        </nav>
+
+        <div class="landing-nav-actions">
+          <div id="landing-auth-guest" style="display: flex; align-items: center; gap: 12px;">
+            <button class="btn-landing-signin" onclick="UI.openSignInModal()">Sign In</button>
+            <button class="btn-landing-cta" onclick="UI.openOnboardingWizard()">
+              Get Started <span class="arrow-symbol">→</span>
+            </button>
+          </div>
+          <div id="landing-auth-user" style="display: none; align-items: center; gap: 12px;">
+            <div class="landing-user-badge" onclick="UI.navigateTo('dashboard')" title="Go to Dashboard">
+              <span class="user-avatar-dot">●</span>
+              <span id="landing-user-name">Dhairya</span>
+            </div>
+            <button class="btn-landing-signout" onclick="UI.handleSignOut()">
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section with subtle technical grid pattern -->
+    <section class="landing-hero-section">
+      <div class="landing-hero-container">
+        <div class="hero-badge">
+          <span class="hero-badge-sparkle">✨</span>
+          <span>Next-Generation Student Opportunity & Career Radar</span>
+        </div>
+
+        <h1 class="hero-headline">
+          Your Skills . Your Opportunities.<br class="hero-line-break">
+          <span class="hero-gradient-text">Your Future.</span>
+        </h1>
+
+        <p class="hero-description">
+          Opportunity Radar intelligently connects students with hackathons, internships, jobs, competitions, scholarships and learning opportunities based on their skills, interests and career goals.
+        </p>
+
+        <div class="hero-cta-group">
+          <button class="btn-hero-primary" onclick="UI.openProfileWizard()">
+            <span>Get Started (Student Register)</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <button class="btn-hero-secondary" onclick="UI.scrollToOpportunityFeatures()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>Explore Opportunities (12)</span>
+          </button>
+        </div>
+
+        <p class="hero-footnote">
+          Live skill-gap calibration, automated 4-week learning roadmaps, and verified student matching.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 1: The Opportunity Radar Loop -->
+    <section class="landing-section" id="how-it-works">
+      <div class="landing-section-container">
+        <div class="section-kicker">THE OPPORTUNITY RADAR LOOP</div>
+        <h2 class="section-title">Beyond Just Listing Opportunities</h2>
+        <p class="section-subtitle">
+          Most portals are static bulletin boards. Opportunity Radar detects your skill gaps and builds the exact bridge to make you 100% qualified.
+        </p>
+
+        <div class="radar-steps-grid">
+          <!-- Step 01 -->
+          <div class="step-card" onclick="UI.openProfileWizard()" title="Click to input your profile & skills">
+            <div class="step-header">STEP 01</div>
+            <div class="step-icon-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 class="step-title">Profile & Skills</h3>
+            <p class="step-description">Input your verified skills, proficiency, and academic profile.</p>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="step-card" onclick="UI.runProfileCalibration()" title="Click to run live calibration">
+            <div class="step-header">STEP 02</div>
+            <div class="step-icon-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </div>
+            <h3 class="step-title">Calibration</h3>
+            <p class="step-description">Radar maps your skills to industry opportunities and scores readiness.</p>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="step-card" onclick="UI.navigateTo('hackathons')" title="Click to explore hackathons & skill gaps">
+            <div class="step-header">STEP 03</div>
+            <div class="step-icon-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <h3 class="step-title">Skill Gap Detection</h3>
+            <p class="step-description">Identifies missing technical criteria for dream hackathons.</p>
+          </div>
+
+          <!-- Step 04 -->
+          <div class="step-card" onclick="UI.navigateTo('courses')" title="Click to view learning roadmaps & courses">
+            <div class="step-header">STEP 04</div>
+            <div class="step-icon-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <h3 class="step-title">Path to 100%</h3>
+            <p class="step-description">Curates sequential learning roadmaps and top multi-lingual courses.</p>
+          </div>
+
+          <!-- Step 05 -->
+          <div class="step-card" onclick="UI.navigateTo('mocktests')" title="Click to launch in-browser code editor & tests">
+            <div class="step-header">STEP 05</div>
+            <div class="step-icon-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+            </div>
+            <h3 class="step-title">Practice & Mock Test</h3>
+            <p class="step-description">In-browser code editor with inherent test-case verification.</p>
+          </div>
+
+          <!-- Step 06 -->
+          <div class="step-card" onclick="UI.navigateTo('teammatcher')" title="Click to assemble teams & match">
+            <div class="step-header">STEP 06</div>
+            <div class="step-icon-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M10 14.66V17c0 .55-.45 1-1 1H7v2h10v-2h-2c-.55 0-1-.45-1-1v-2.34"></path>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2z"></path>
+              </svg>
+            </div>
+            <h3 class="step-title">Match & Apply</h3>
+            <p class="step-description">Assemble complementary teammates and track applications in Kanban.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Engine Capabilities -->
+    <section class="landing-section bg-alt" id="radar-engine">
+      <div class="landing-section-container">
+        <div class="section-kicker">ENGINE CAPABILITIES</div>
+        <h2 class="section-title">Built for Serious Career Readiness</h2>
+
+        <div class="engine-features-grid">
+          <!-- Card 1 -->
+          <div class="engine-feature-card">
+            <div class="engine-icon-circle icon-amber">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M10 14.66V17c0 .55-.45 1-1 1H7v2h10v-2h-2c-.55 0-1-.45-1-1v-2.34"></path>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2z"></path>
+              </svg>
+            </div>
+            <h3 class="engine-card-title">The "Path to 100%" Innovation</h3>
+            <p class="engine-card-text">
+              If an AI hackathon requires Flask and SQL and you currently sit at 72% compatibility, the platform builds an interactive 4-week roadmap showing exactly how completing targeted micro-courses elevates your eligibility to 100%.
+            </p>
+            <div class="engine-card-action">
+              <button class="engine-link-btn" onclick="UI.navigateTo('courses')">Explore Roadmaps & Courses →</button>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="engine-feature-card">
+            <div class="engine-icon-circle icon-cyan">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <h3 class="engine-card-title">Deterministic Scholarships Engine</h3>
+            <p class="engine-card-text">
+              No generic hallucinations. Strict family income ceilings, caste categories, and sports/academic achievements are evaluated deterministically to categorize scholarships into Eligible, Borderline, and Not Eligible.
+            </p>
+            <div class="engine-card-action">
+              <button class="engine-link-btn" onclick="UI.navigateTo('scholarships')">Check Scholarships →</button>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="engine-feature-card">
+            <div class="engine-icon-circle icon-indigo">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3 class="engine-card-title">Skill-Based Team Matcher</h3>
+            <p class="engine-card-text">
+              Search teammates by complementary skill criteria or let the natural language AI form a balanced squad (e.g. 'I know Python and Flask, I need a React frontend lead and an ML engineer') without exposing private contact info.
+            </p>
+            <div class="engine-card-action">
+              <button class="engine-link-btn" onclick="UI.navigateTo('teammatcher')">Find Complementary Squad →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Opportunity Quick-Launch Banner -->
+    <section class="landing-cta-banner-section">
+      <div class="landing-cta-card">
+        <div class="cta-card-content">
+          <span class="cta-pill">START TODAY</span>
+          <h2 class="cta-title">Accelerate Your Hackathon & Career Journey</h2>
+          <p class="cta-desc">
+            Calibrate your profile in seconds, eliminate missing skill gaps, and apply to vetted national opportunities with verified confidence.
+          </p>
+          <div class="cta-buttons">
+            <button class="btn-hero-primary" onclick="UI.navigateTo('dashboard')">
+              <span>Launch Opportunity Radar</span>
+              <span class="btn-arrow">→</span>
+            </button>
+            <button class="btn-landing-outline" onclick="UI.openProfileWizard()">
+              Set Up Student Profile
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Landing Footer -->
+    <footer class="landing-footer">
+      <div class="landing-footer-container">
+        <div class="footer-left">
+          <div class="landing-brand">
+            <div class="landing-brand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <span class="landing-brand-name">SkillBridge</span>
+            <span class="landing-brand-badge">OPPORTUNITY RADAR</span>
+          </div>
+          <p class="footer-tagline">Engineered for student excellence, intelligent opportunity mapping, and career readiness.</p>
+        </div>
+        <div class="footer-right">
+          <div class="footer-links">
+            <a href="#how-it-works">How It Works</a>
+            <a href="#radar-engine">Radar Engine</a>
+            <a href="#" onclick="UI.navigateTo('hackathons'); return false;">Hackathons</a>
+            <a href="#" onclick="UI.navigateTo('scholarships'); return false;">Scholarships</a>
+            <a href="#" id="landing-footer-admin-link" onclick="UI.openAdminLogin(); return false;">Admin Console</a>
+          </div>
+          <div class="footer-copy">
+            <span>© 2026 SkillBridge Opportunity Radar. All rights reserved.</span>
+            <span class="footer-live-badge">● Live Production Engine</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==========================================
+       MAIN APP WORKSPACE
+       ========================================== -->
+  <div class="app-container" id="app-workspace" style="display: none;">
+    <!-- ==========================================
+         SIDEBAR NAVIGATION (SkillBridge Pro Design)
+         ========================================== -->
+    <aside class="sidebar">
+      <div class="brand" style="cursor: pointer;" onclick="UI.navigateTo('landing')" title="Return to Starting Page">
+        <div class="brand-logo-wrap">
+          <div class="brand-icon-sq">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <span class="brand-title">SKILLBRIDGE</span>
+          <span class="brand-pro-pill">PRO</span>
+        </div>
+      </div>
+
+      <!-- Opportunity Readiness Mini Card in Sidebar -->
+      <div class="sidebar-readiness-card">
+        <div class="sb-readiness-row">
+          <span class="sb-readiness-label">Opportunity Readiness</span>
+          <span class="sb-readiness-val" id="sidebar-readiness-pct">74%</span>
+        </div>
+        <div class="sb-readiness-track">
+          <div class="sb-readiness-fill" id="sidebar-readiness-bar" style="width: 74%;"></div>
+        </div>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-section-title">DISCOVERY &amp; MATCHES</li>
+        <li class="nav-item">
+          <a class="nav-link active" data-nav="dashboard" onclick="UI.navigateTo('dashboard')">
+            <span class="nav-ico">📊</span> <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" onclick="UI.scrollToOpportunityFeatures()" title="View All 12 Opportunity Radar Features" style="cursor: pointer;">
+            <span class="nav-ico">⚡</span> <span>All Features Hub</span>
+            <span class="sb-pill-badge sb-badge-hot">12</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-nav="hackathons">
+            <span class="nav-ico">&lt;&gt;</span> <span>Hackathons</span>
+            <span class="sb-pill-badge sb-badge-hot">HOT</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-nav="jobs">
+            <span class="nav-ico">💼</span> <span>Jobs</span>
+            <span class="sb-pill-badge sb-badge-naukri">NAUKRI</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-nav="internships">
+            <span class="nav-ico">📋</span> <span>Internships</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-nav="scholarships">
+            <span class="nav-ico">🎓</span> <span>Scholarships</span>
+            <span class="sb-pill-badge sb-badge-unstop">UNSTOP</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-nav="mocktests">
+            <span class="nav-ico">📝</span> <span>Mock Tests</span>
+            <span class="sb-pill-badge" style="background: #0d9488; color: #fff;">CONCEPTS</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-nav="roadmaps">
+            <span class="nav-ico">🗺️</span> <span>AI Roadmaps</span>
+            <span class="sb-pill-badge" style="background: #2563eb; color: #fff;">roadmap.sh</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-nav="courses">
+            <span class="nav-ico">📚</span> <span>Courses</span>
+            <span class="sb-pill-badge sb-badge-skillgap">SKILL GAP</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-nav="teammatcher">
+            <span class="nav-ico">👥</span> <span>Team Matcher</span>
+            <span class="sb-pill-badge sb-badge-pct">84%</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-nav="progress">
+            <span class="nav-ico">📈</span> <span>Progress</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-nav="assistant">
+            <span class="nav-ico">🤖</span> <span>AI Assistant</span>
+          </a>
+        </li>
+
+        <li class="nav-section-title">ACCOUNT &amp; HUB</li>
+        <li class="nav-item">
+          <a class="nav-link" onclick="UI.showToast('Saved opportunities ready in your tracker.', 'info');">
+            <span class="nav-ico">📑</span> <span>Saved Items</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" onclick="UI.openOnboardingWizard(1)">
+            <span class="nav-ico">👤</span> <span>Profile</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" onclick="UI.openChangePasswordModal()">
+            <span class="nav-ico">🔑</span> <span>Change Password</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" onclick="UI.showToast('Profile &amp; privacy settings active.', 'info');">
+            <span class="nav-ico">⚙️</span> <span>Settings</span>
+          </a>
+        </li>
+        <li class="nav-item" id="sidebar-admin-item">
+          <a class="nav-link" data-nav="admin">
+            <span class="nav-ico">🛡️</span> <span>Admin Portal</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-avatar-sm" id="sidebar-user-avatar">D</div>
+        <div class="user-meta" onclick="UI.toggleUserDropdown(event)" style="cursor: pointer;" title="Student Account Menu">
+          <div class="name" id="sidebar-user-name">Dhairya</div>
+          <div class="role" id="sidebar-user-role">National Institute of Technology</div>
+        </div>
+        <button class="sidebar-signout-btn" onclick="UI.handleSignOut()" title="Sign Out">
+          🚪
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==========================================
+         MAIN CONTENT WRAPPER
+         ========================================== -->
+    <div class="main-wrapper">
+      <!-- Top Navbar Matching Reference Design -->
+      <header class="top-navbar-v2">
+        <div class="top-search-wrap">
+          <span class="top-search-ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input type="text" id="global-search-input" class="top-search-input" placeholder="Search opportunities, skills, companies..." onkeyup="UI.handleGlobalSearch(this.value)">
+          <kbd class="top-kbd-shortcut">⌘K</kbd>
+        </div>
+
+        <div class="top-nav-right-v2">
+          <button class="btn-top-advisor" onclick="UI.navigateTo('assistant')" title="Open AI Career Advisor">
+            <span>✨</span> AI Advisor
+          </button>
+          
+          <button class="btn-top-icon-toggle" onclick="UI.toggleTheme()" title="Toggle Dark/Light Mode">
+            🌙
+          </button>
+          
+          <div class="btn-top-notif-wrap" onclick="UI.showToast('You have 3 active opportunity updates.', 'info')" title="Notifications">
+            <span class="notif-bell-ico">🔔</span>
+            <span class="notif-badge-pill">3</span>
+          </div>
+          
+          <div class="user-profile-wrapper">
+            <div class="top-profile-pill" id="top-profile-pill" onclick="UI.toggleUserDropdown(event)" title="Student Account Menu">
+              <div class="profile-avatar-xs" id="nav-profile-avatar">D</div>
+              <div class="profile-pill-text">
+                <span class="profile-pill-name" id="header-student-name">Dhairya</span>
+                <span class="profile-pill-status" id="header-readiness-val">74% Ready</span>
+              </div>
+              <span style="font-size: 10px; color: #64748b; margin-left: 2px;">▾</span>
+            </div>
+
+            <!-- User Dropdown Menu -->
+            <div id="user-dropdown-menu" class="user-dropdown-menu" style="display: none;">
+              <div class="user-dropdown-header">
+                <div class="user-dropdown-name" id="dropdown-user-name">Dhairya</div>
+                <div class="user-dropdown-email" id="dropdown-user-email">dhairya@nit.edu</div>
+              </div>
+              <button type="button" class="user-dropdown-item" onclick="UI.openChangePasswordModal(); UI.closeUserDropdown();">
+                <span>🔑</span>
+                <span>Change Password</span>
+              </button>
+              <button type="button" class="user-dropdown-item" onclick="UI.openOnboardingWizard(1); UI.closeUserDropdown();">
+                <span>👤</span>
+                <span>Edit Profile &amp; Skills</span>
+              </button>
+              <div class="user-dropdown-divider"></div>
+              <button type="button" class="user-dropdown-item danger-action" onclick="UI.handleSignOut(); UI.closeUserDropdown();">
+                <span>🚪</span>
+                <span>Sign Out</span>
+              </button>
+            </div>
+          </div>
+
+          <button class="btn-header-signout" id="btn-header-signout" onclick="UI.handleSignOut()" title="Sign Out">
+            <span>🚪</span> Sign Out
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Area with Modular Views -->
+      <main class="content-area">
+
+        <!-- ==========================================
+             VIEW 1: DASHBOARD
+             ========================================== -->
+        <!-- ==========================================
+             VIEW 1: DASHBOARD (SKILLBRIDGE OPPORTUNITIES DASHBOARD)
+             ========================================== -->
+        <section class="view-section active" id="view-dashboard">
+          <!-- Top Greeting & Action Header -->
+          <div class="dash-v2-header-row">
+            <div class="dash-v2-title-col">
+              <h1 class="dash-v2-greeting" id="dash-student-greeting">Good morning, Dhairya 👋</h1>
+              <p class="dash-v2-subtitle" id="dash-student-sub">Here are opportunities intelligently matched to your skills today.</p>
+            </div>
+            <div class="dash-v2-actions">
+              <button class="btn-dash-calibrate" onclick="UI.runProfileCalibration()">
+                <span>📋</span> Calibrate Skills
+              </button>
+              <button class="btn-dash-progress" onclick="UI.navigateTo('progress')">
+                <span>📊</span> View Progress
+              </button>
+            </div>
+          </div>
+
+          <!-- Deep Royal Navy Hero Card (Opportunity Readiness Banner) -->
+          <div class="readiness-hero-card">
+            <div class="readiness-hero-top-badge">
+              <span class="badge-sparkle">✨</span> AI Skill Calibration Active
+            </div>
+
+            <div class="readiness-hero-main-row">
+              <!-- Left: Donut meter and readiness summary -->
+              <div class="readiness-gauge-block">
+                <div class="gauge-donut-container">
+                  <svg class="donut-svg" viewBox="0 0 100 100">
+                    <circle class="donut-bg" cx="50" cy="50" r="38"></circle>
+                    <circle class="donut-progress" id="hero-donut-ring" cx="50" cy="50" r="38" style="stroke-dashoffset: calc(238.76 - (238.76 * 74) / 100);"></circle>
+                  </svg>
+                  <div class="donut-center-label" id="hero-donut-pct">74%</div>
+                </div>
+
+                <div class="readiness-text-info">
+                  <span class="readiness-mini-kicker">YOUR OPPORTUNITY READINESS</span>
+                  <h2 class="readiness-match-headline" id="hero-match-ready-title">74% Match Ready</h2>
+                  <p class="readiness-match-desc" id="hero-match-ready-desc">
+                    You qualify for 38 active opportunities across hackathons, frontend internships, and junior developer roles.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Center: 2x2 frosted glass stat tiles -->
+              <div class="readiness-stats-grid">
+                <div class="frosted-stat-box">
+                  <div class="frosted-stat-top">
+                    <span class="frosted-icon green">✓</span>
+                    <span class="frosted-title">Verified Skills</span>
+                  </div>
+                  <div class="frosted-value" id="hero-stat-skills">8 verified</div>
+                </div>
+
+                <div class="frosted-stat-box">
+                  <div class="frosted-stat-top">
+                    <span class="frosted-icon blue">📁</span>
+                    <span class="frosted-title">Portfolio Projects</span>
+                  </div>
+                  <div class="frosted-value">3 completed</div>
+                </div>
+
+                <div class="frosted-stat-box">
+                  <div class="frosted-stat-top">
+                    <span class="frosted-icon purple">📜</span>
+                    <span class="frosted-title">Certifications</span>
+                  </div>
+                  <div class="frosted-value">2 active</div>
+                </div>
+
+                <div class="frosted-stat-box">
+                  <div class="frosted-stat-top">
+                    <span class="frosted-icon amber">📝</span>
+                    <span class="frosted-title">Skill Assessments</span>
+                  </div>
+                  <div class="frosted-value">3 completed</div>
+                </div>
+              </div>
+
+              <!-- Right: Hero CTA Buttons -->
+              <div class="readiness-actions-col">
+                <button class="btn-hero-improve" onclick="UI.navigateTo('courses')">
+                  <span>⚡</span> Improve My Readiness <span>→</span>
+                </button>
+                <button class="btn-hero-analytics" onclick="UI.runProfileCalibration()">
+                  <span>📊</span> View Skill Analytics
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               ALL OPPORTUNITY RADAR FEATURES HUB (ALL FEATURES LISTED)
+               ========================================== -->
+          <div class="opportunity-features-section" id="opportunity-features-hub">
+            <div class="opp-features-header">
+              <div class="opp-features-title-col">
+                <div class="opp-features-kicker">
+                  <span class="badge-sparkle">✨</span> COMPLETE OPPORTUNITY &amp; CAREER PLATFORM
+                </div>
+                <h2 class="opp-features-title">All Opportunity Radar Features</h2>
+                <p class="opp-features-desc">
+                  Every tool, matching engine, and career accelerator verified and calibrated to your skills.
+                </p>
+              </div>
+
+              <!-- Quick category filter pills -->
+              <div class="opp-features-filter-pills" id="opp-features-filter-bar">
+                <button type="button" class="opp-pill active" onclick="UI.filterOpportunityFeatures('all')">All Features (12)</button>
+                <button type="button" class="opp-pill" onclick="UI.filterOpportunityFeatures('opportunities')">🎯 Opportunities</button>
+                <button type="button" class="opp-pill" onclick="UI.filterOpportunityFeatures('skills')">🛠️ Skill Bridge</button>
+                <button type="button" class="opp-pill" onclick="UI.filterOpportunityFeatures('community')">👥 Community &amp; AI</button>
+              </div>
+            </div>
+
+            <!-- 12-Feature Interactive Grid -->
+            <div class="opp-features-grid" id="opp-features-cards-grid">
+              <!-- Feature 1: Hackathons -->
+              <div class="opp-feature-card" data-category="opportunities">
+                <div>
+                  <div class="opp-feature-top">
+                    <div class="opp-feature-icon-wrap">&lt;&gt;</div>
+                    <span class="opp-feature-tag hot">🔥 HOT • 12 ACTIVE</span>
+                  </div>
+                  <h3 class="opp-feature-title">Curated Hackathons</h3>
+                  <p class="opp-feature-desc">Explore SIH 2026, Google Solution Challenge, HackMIT with live missing skill-gap detection and automated prep roadmaps.</p>
+                </div>
+                <div class="opp-feature-footer">
+                  <span class="opp-feature-stat">93% Max Match</span>
+                  <button type="button" class="btn-opp-feature-launch" onclick="UI.navigateTo('hackathons')">Explore Hackathons →</button>
+                </div>
+              </div>
+
+              <!-- Feature 2: Internships -->
+              <div class="opp-feature-card" data-category="opportunities">
+                <div>
+                  <div class="opp-feature-top">
+                    <div class="opp-feature-icon-wrap">📋</div>
+                    <span class="opp-feature-tag green">✨ VERIFIED STIPEND</span>
+                  </div>
+                  <h3 class="opp-feature-title">Curated Internships</h3>
+                  <p class="opp-feature-desc">Targeted summer &amp; semester internships across AI/ML, Frontend, and Cloud with verified stipend and compatibility scoring.</p>
+                </div>
+                <div class="opp-feature-footer">
+                  <span class="opp-feature-stat">91% Compatible</span>
+                  <button type="button" class="btn-opp-feature-launch" onclick="UI.navigateTo('internships')">View Internships →</button>
+                </div>
+              </div>
+
+              <!-- Feature 3: Entry-Level Jobs -->
+              <div class="opp-feature-card" data-category="opportunities">
+                <div>
+                  <div class="opp-feature-top">
+                    <div class="opp-feature-icon-wrap">💼</div>
+                    <span class="opp-feature-tag blue">💼 NAUKRI VERIFIED</span>
+                  </div>
+                  <h3 class="opp-feature-title">Fresher &amp; Entry-Level Jobs</h3>
+                  <p class="opp-feature-desc">Graduate engineer trainee and junior developer roles with compensation packages and direct skill bridging directives.</p>
+                </div>
+                <div class="opp-feature-footer">
+                  <span class="opp-feature-stat">₹6–14 LPA Packages</span>
+                  <button type="button" class="btn-opp-feature-launch" onclick="UI.navigateTo('jobs')">Explore Jobs →</button>
+                </div>
+              </div>
+
+              <!-- Feature 4: Scholarships -->
+              <div class="opp-feature-card" data-category="opportunities">
+                <div>
+                  <div class="opp-feature-top">
+                    <div class="opp-feature-icon-wrap">🎓</div>
+                    <span class="opp-feature-tag green">🎓 UNSTOP • ₹75K+</span>
+                  </div>
+                  <h3 class="opp-feature-title">Scholarships &amp; Grants</h3>
+                  <p class="opp-feature-desc">Automated eligibility reasoning matching your college, branch, and CGPA against national merit and tech grant criteria.</p>
+                </div>
+                <div class="opp-feature-footer">
+                  <span class="opp-feature-stat">94% Eligible</span>
+                  <button type="button" class="btn-opp-feature-launch" onclick="UI.navigateTo('scholarships')">Check Grants →</button>
+                </div>
+              </div>
+
+              <!-- Feature 5: Mock Tests -->
+              <div class="opp-feature-card" data-category="skills">
+                <div>
+                  <div class="opp-feature-top">
+                    <div class="opp-feature-icon-wrap">📝</div>
+                    <span class="opp-feature-tag hot">⚡ CORE CONCEPTS</span>
+                  </div>
+                  <h3 class="opp-feature-title">Language Mock Tests</h3>
+                  <p class="opp-feature-desc">Practice high-yield interview questions across Python, JavaScript/TS, Java, C++, SQL, and DSA covering memory models, closures, GIL, and ACID.</p>
+                </div>
+                <div class="opp-feature-footer">
+                  <span class="opp-feature-stat">120+ Concept Drills</span>
+                  <button type="button" class="btn-opp-feature-launch" onclick="UI.navigateTo('mocktests')">Start Practice →</button>
+                </div>
+              </div>
+
+              <!-- Feature 6: Skill-Gap Courses -->
+              <div class="opp-feature-card" data-category="skills">
+                <div>
+                  <div class="opp-feature-top">
+                    <div class="opp-feature-icon-wrap">📚</div>
+                    <span class="opp-feature-tag green">⚡ 100% FREE</span>
+                  </div>
+                  <h3 class="opp-feature-title">Skill-Gap Roadmaps &amp; Courses</h3>
+                  <p class="opp-feature-desc">Free verified certifications and structured 4-week learning roadmaps designed to eliminate missing skill requirements.</p>
+                </div>
+                <div class="opp-feature-footer">
+                  <span class="opp-feature-stat">15 Free Courses</span>
+                  <button type="button" class="btn-opp-feature-launch" onclick="UI.navigateTo('courses')">Bridge Skills →</button>
+                </div>
+              </div>
+
+              <!-- Feature 7: AI Career Roadmaps (roadmap.sh) -->
+              <div class="opp-feature-card" data-category="skills">
+                <div>
+                  <div class="opp-feature-top">
+                    <div class="opp-feature-icon-wrap">🗺️</div>
+                    <span class="opp-feature-tag ai">🚀 ROADMAP.SH</span>
+                  </div>
+                  <h3 class="opp-feature-title">AI &amp; Developer Roadmaps</h3>
+                  <p class="opp-feature-desc">Community gold-standard visual learning paths from roadmap.sh for AI Engineer, Frontend, Backend, DevOps, and Computer Science.</p>
+                </div>
+                <div class="opp-feature-footer">
+                  <span class="opp-feature-stat">6 Complete Paths</span>
+                  <button type="button" class="btn-opp-feature-launch" onclick="UI.navigateTo('roadmaps')">Explore Roadmaps →</button>
+                </div>
+              </div>
+
+              <!-- Feature 8: Hackathon Team Matcher -->
+              <div class="opp-feature-card" data-category="community">
+                <div>
+                  <div class="opp-feature-top">
+                    <div class="opp-feature-icon-wrap">👥</div>
+                    <span class="opp-feature-tag hot">👥 SQUAD RADAR</span>
+                  </div>
+                  <h3 class="opp-feature-title">Hackathon Team Matcher</h3>
+                  <p class="opp-feature-desc">Discover and recruit complementary peers (designers, backend devs, ML engineers) to form winning hackathon squads.</p>
+                </div>
+                <div class="opp-feature-footer">
+                  <span class="opp-feature-stat">84% Squad Match</span>
+                  <button type="button" class="btn-opp-feature-launch" onclick="UI.navigateTo('teammatcher')">Find Teammates →</button>
+                </div>
+              </div>
+
+              <!-- Feature 9: Application & Streaks Tracker -->
+              <div class="opp-feature-card" data-category="community">
+                <div>
+                  <div class="opp-feature-top">
+                    <div class="opp-feature-icon-wrap">📈</div>
+                    <span class="opp-feature-tag blue">📊 PROGRESS &amp; STREAKS</span>
+                  </div>
+                  <h3 class="opp-feature-title">Progress &amp; Application Tracker</h3>
+                  <p class="opp-feature-desc">Monitor your active applications, interview stages, upcoming submission deadlines, and maintain daily learning streaks.</p>
+                </div>
+                <div class="opp-feature-footer">
+                  <span class="opp-feature-stat">12-Day Streak</span>
+                  <button type="button" class="btn-opp-feature-launch" onclick="UI.navigateTo('progress')">View Progress →</button>
+                </div>
+              </div>
+
+              <!-- Feature 10: AI Project Chooser -->
+              <div class="opp-feature-card" data-category="skills">
+                <div>
+                  <div class="opp-feature-top">
+                    <div class="opp-feature-icon-wrap">💡</div>
+                    <span class="opp-feature-tag ai">✨ ARCHITECTURE GEN</span>
+                  </div>
+                  <h3 class="opp-feature-title">AI Project Chooser &amp; Blueprint</h3>
+                  <p class="opp-feature-desc">Get tailored production-grade project specifications, schema blueprints, and implementation milestones for your portfolio.</p>
+                </div>
+                <div class="opp-feature-footer">
+                  <span class="opp-feature-stat">Instant Blueprint</span>
+                  <button type="button" class="btn-opp-feature-launch" onclick="UI.navigateTo('projectchooser')">Build Project →</button>
+                </div>
+              </div>
+
+              <!-- Feature 11: AI Career Assistant -->
+              <div class="opp-feature-card" data-category="community">
+                <div>
+                  <div class="opp-feature-top">
+                    <div class="opp-feature-icon-wrap">🤖</div>
+                    <span class="opp-feature-tag ai">🤖 24/7 AI ADVISOR</span>
+                  </div>
+                  <h3 class="opp-feature-title">AI Career Assistant</h3>
+                  <p class="opp-feature-desc">Personalized AI career copilot for hackathon pitch preparation, resume gap remediation, and custom opportunity roadmaps.</p>
+                </div>
+                <div class="opp-feature-footer">
+                  <span class="opp-feature-stat">Always Online</span>
+                  <button type="button" class="btn-opp-feature-launch" onclick="UI.navigateTo('assistant')">Ask AI Copilot →</button>
+                </div>
+              </div>
+
+              <!-- Feature 12: Admin Portal -->
+              <div class="opp-feature-card" data-category="community">
+                <div>
+                  <div class="opp-feature-top">
+                    <div class="opp-feature-icon-wrap">🛡️</div>
+                    <span class="opp-feature-tag blue">⚙️ MANAGEMENT</span>
+                  </div>
+                  <h3 class="opp-feature-title">Admin Opportunity Portal</h3>
+                  <p class="opp-feature-desc">Add, edit, verify, and curate upcoming hackathons, internships, scholarships, and review student application metrics.</p>
+                </div>
+                <div class="opp-feature-footer">
+                  <span class="opp-feature-stat">Secure Access</span>
+                  <button type="button" class="btn-opp-feature-launch" onclick="UI.openAdminLogin()">Admin Portal →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: Recommended For You -->
+          <div class="recommended-section-header">
+            <div class="rec-header-left">
+              <h3 class="rec-title">
+                <span class="rec-icon">🎯</span> Recommended For You
+              </h3>
+              <p class="rec-subtitle">Top opportunities exceeding 80% compatibility with your current skillset.</p>
+            </div>
+            <a href="#" class="rec-explore-all" onclick="UI.navigateTo('hackathons'); return false;">
+              Explore all <span>&gt;</span>
+            </a>
+          </div>
+
+          <!-- 4-Column Horizontal Opportunity Cards Grid -->
+          <div class="recommended-cards-grid" id="dash-recommended-grid">
+            <!-- Dynamically populated by UI.renderDashboard() -->
+          </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 2: HACKATHONS
+             ========================================== -->
+        <section class="view-section" id="view-hackathons">
+          <!-- Announcement Banner -->
+          <div class="announcement-banner">
+            <div class="announcement-content">
+              <span class="announcement-tag">LATEST ANNOUNCEMENT</span>
+              <span class="announcement-text">
+                Smart India Hackathon & Google Solution Challenge registrations are currently open. Check missing skills to reach 100% compatibility!
+              </span>
+            </div>
+          </div>
+
+          <!-- Filters & Search Bar -->
+          <div class="filter-bar">
+            <div class="search-input-wrap">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="hack-search-input" placeholder="Search hackathons, technologies, or organizers...">
+            </div>
+
+            <select class="filter-select" id="hack-mode-filter">
+              <option value="all">All Formats (Online / Offline / Hybrid)</option>
+              <option value="Online">Online Only</option>
+              <option value="Offline">Offline / In-Person</option>
+              <option value="Hybrid">Hybrid</option>
+            </select>
+
+            <select class="filter-select" id="hack-sort-select">
+              <option value="match">Sort: Best Match for My Skills</option>
+              <option value="deadline">Sort: Closing Soonest</option>
+            </select>
+          </div>
+
+          <!-- Hackathons Grid -->
+          <div class="cards-grid" id="hackathons-cards-container">
+            <!-- Injected via JavaScript -->
+          </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 3: INTERNSHIPS
+             ========================================== -->
+        <section class="view-section" id="view-internships">
+          <div class="filter-bar">
+            <div style="font-weight: 700; font-size: 15px;">Targeted Internships for Students</div>
+            <select class="filter-select" id="intern-filter-type" style="margin-left: auto;">
+              <option value="all">All Work Types (Remote / Hybrid / On-site)</option>
+              <option value="Remote">Remote Only</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="On-site">On-site</option>
+            </select>
+          </div>
+
+          <div class="cards-grid" id="internships-cards-container">
+            <!-- Injected via JavaScript -->
+          </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 4: JOBS
+             ========================================== -->
+        <section class="view-section" id="view-jobs">
+          <div class="filter-bar">
+            <div style="font-weight: 700; font-size: 15px;">Fresher & Early Career Openings</div>
+            <span style="font-size: 12.5px; color: var(--text-muted); margin-left: auto;">
+              Directly aligned to your degree and technical proficiency
+            </span>
+          </div>
+
+          <div class="cards-grid" id="jobs-cards-container">
+            <!-- Injected via JavaScript -->
+          </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 5: TECHNICAL MOCK TESTS & CORE CONCEPTS
+             ========================================== -->
+        <section class="view-section" id="view-mocktests">
+          <!-- Hero Header -->
+          <div class="welcome-hero" style="margin-bottom: 20px; background: linear-gradient(135deg, #042f2e 0%, #0f172a 100%); color: #fff; border: 1px solid #1e293b; border-radius: 14px; padding: 22px 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+              <div>
+                <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(13, 148, 136, 0.25); color: #2dd4bf; padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">
+                  <span>⚡</span> Concept-Driven Mock Assessments
+                </div>
+                <h2 style="font-size: 22px; font-weight: 800; margin: 0 0 6px 0; color: #f8fafc;">Technical Mock Tests &amp; Language Concepts</h2>
+                <p style="font-size: 13.5px; color: #94a3b8; margin: 0; max-width: 660px;">
+                  Practice high-yield interview questions across every programming language. Each language breaks down into its critical core concepts: closures, memory management, garbage collection, pointers, event loop, and ACID.
+                </p>
+              </div>
+              <div class="mock-score-badge-card">
+                <div style="font-size: 11px; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Practice Stats</div>
+                <div style="display: flex; align-items: baseline; gap: 6px; margin-top: 4px;">
+                  <span id="mock-total-correct" style="font-size: 24px; font-weight: 800; color: #2dd4bf;">0</span>
+                  <span style="font-size: 13px; color: #94a3b8;">/ <span id="mock-total-attempted">0</span> Correct</span>
+                </div>
+                <div style="font-size: 11.5px; color: #38bdf8; margin-top: 3px;">Accuracy: <strong id="mock-accuracy-pct">0%</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Language Selector Pill Bar -->
+          <div class="mock-lang-bar" id="mock-lang-tabs">
+            <!-- Injected via JavaScript -->
+          </div>
+
+          <!-- Concept Filter Pills for the Selected Language -->
+          <div class="mock-concepts-filter-bar" id="mock-concepts-container">
+            <!-- Injected via JavaScript -->
+          </div>
+
+          <!-- Main Layout: Question Flow + Concept Cheatsheet -->
+          <div class="mock-test-layout" style="display: grid; grid-template-columns: 1fr 330px; gap: 20px;">
+            <!-- Left: Interactive Question Stream -->
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
+                <div style="font-size: 14px; font-weight: 700; color: #334155;" id="mock-question-count-label">
+                  Showing Concept Questions
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <button type="button" class="btn btn-sm btn-outline" onclick="UI.resetMockScore()">
+                    🔄 Reset Stats
+                  </button>
+                  <button type="button" class="btn btn-sm btn-primary" onclick="UI.startTimedAssessment()">
+                    ⏱️ Start Timed Quiz
+                  </button>
+                </div>
+              </div>
+              <div id="mock-questions-container">
+                <!-- Injected via JavaScript -->
+              </div>
+            </div>
+
+            <!-- Right Sidebar: Language Concept Cheatsheet -->
+            <div class="mock-sidebar-card">
+              <div style="font-weight: 700; font-size: 15px; color: #0f172a; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                <span id="mock-cheatsheet-icon">🐍</span> <span id="mock-cheatsheet-title">Python Core Concepts</span>
+              </div>
+              <p id="mock-cheatsheet-desc" style="font-size: 12.5px; color: #64748b; line-height: 1.5; margin-bottom: 14px;">
+                Critical concepts asked in product engineering technical interviews and placement tests.
+              </p>
+              <div id="mock-cheatsheet-topics">
+                <!-- Injected via JavaScript -->
+              </div>
+              <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid #e2e8f0;">
+                <div style="font-size: 11.5px; font-weight: 700; color: #475569; margin-bottom: 8px; text-transform: uppercase;">
+                  Interview Tip
+                </div>
+                <div id="mock-cheatsheet-tip" style="font-size: 12px; color: #0d9488; background: #f0fdfa; border: 1px solid #ccfbf1; padding: 10px; border-radius: 8px; line-height: 1.5;">
+                  Always state time and space complexity before writing Python generator solutions.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 6: COURSES
+             ========================================== -->
+        <section class="view-section" id="view-courses">
+          <div class="filter-bar">
+            <div class="search-input-wrap">
+              <span class="search-icon">🔍</span>
+              <input type="text" placeholder="Search skills, frameworks, or instructors...">
+            </div>
+
+            <select class="filter-select" id="course-lang-filter">
+              <option value="all">All Languages</option>
+              <option value="English">English</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Hinglish">Hinglish</option>
+              <option value="Tamil">Tamil</option>
+              <option value="Telugu">Telugu</option>
+            </select>
+
+            <select class="filter-select" id="course-price-filter">
+              <option value="all">All Pricing</option>
+              <option value="free">100% Free Only</option>
+              <option value="paid">Paid & Certified</option>
+            </select>
+          </div>
+
+          <div class="cards-grid" id="courses-cards-container">
+            <!-- Injected via JavaScript -->
+          </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 7: SCHOLARSHIPS & ELIGIBILITY WIZARD
+             ========================================== -->
+        <section class="view-section" id="view-scholarships">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">🎓 Student Scholarship Eligibility Wizard</span>
+              <span style="font-size: 12.5px; color: var(--text-muted);">
+                Answer a few quick criteria questions to check institutional & corporate grants
+              </span>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label">Gender</label>
+                <select class="form-select" id="sch-input-gender">
+                  <option value="MALE">Male</option>
+                  <option value="FEMALE">Female</option>
+                  <option value="OTHER">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Annual Family Income (₹)</label>
+                <input type="number" class="form-input" id="sch-input-income" value="450000" step="25000">
+                <span class="form-help">E.g., 250000 for 2.5 LPA</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Social Category</label>
+                <select class="form-select" id="sch-input-cat">
+                  <option value="GENERAL">General</option>
+                  <option value="OBC">OBC</option>
+                  <option value="SC">SC</option>
+                  <option value="ST">ST</option>
+                  <option value="EWS">EWS</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label">10th Grade Percentage</label>
+                <input type="number" class="form-input" id="sch-input-10th" value="90.5" step="0.5">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">12th Grade Percentage</label>
+                <input type="number" class="form-input" id="sch-input-12th" value="86.0" step="0.5">
+              </div>
+
+              <div class="form-group" style="display: flex; flex-direction: column; justify-content: center;">
+                <label class="form-label">Sports Achievements</label>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; margin-top: 6px;">
+                  <input type="checkbox" id="sch-input-sports">
+                  <span>Hold State or National Sports Certificate</span>
+                </label>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; margin-top: 10px;">
+              <button class="btn btn-primary" id="btn-check-scholarships">
+                ⚡ Calculate My Scholarship Eligibility
+              </button>
+            </div>
+          </div>
+
+          <div id="scholarships-results-container">
+            <!-- Injected via JavaScript -->
+          </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 8: AI & DEVELOPER ROADMAPS (roadmap.sh)
+             ========================================== -->
+        <section class="view-section" id="view-roadmaps">
+          <!-- Hero Header -->
+          <div class="welcome-hero" style="margin-bottom: 20px; background: linear-gradient(135deg, #172554 0%, #0f172a 100%); color: #fff; border: 1px solid #1e293b; border-radius: 14px; padding: 22px 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+              <div>
+                <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(59, 130, 246, 0.25); color: #93c5fd; padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">
+                  <span>🗺️</span> Curated from roadmap.sh
+                </div>
+                <h2 style="font-size: 22px; font-weight: 800; margin: 0 0 6px 0; color: #f8fafc;">AI &amp; Developer Career Roadmaps</h2>
+                <p style="font-size: 13.5px; color: #94a3b8; margin: 0; max-width: 680px;">
+                  Interactive learning pathways inspired by the open-source industry standard <strong>roadmap.sh</strong>. Explore step-by-step milestones, check off completed topics, and discover your next skills to master.
+                </p>
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <a href="https://roadmap.sh" target="_blank" rel="noopener noreferrer" class="btn" style="background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25); font-weight: 700; font-size: 12.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px;">
+                  Open roadmap.sh ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Roadmap Category Selector Tabs -->
+          <div class="roadmap-role-tabs-bar" id="roadmap-role-tabs">
+            <!-- Injected via JavaScript: AI Engineer, Frontend, Backend, DevOps, DSA, Full Stack -->
+          </div>
+
+          <!-- Roadmap Content & Milestones Area -->
+          <div id="roadmap-active-container">
+            <!-- Injected via JavaScript -->
+          </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 9: TEAM MATCHER
+             ========================================== -->
+        <section class="view-section" id="view-teammatcher">
+          <div class="dashboard-grid">
+            <!-- Left Col: Find a Team Member -->
+            <div>
+              <div class="panel">
+                <div class="panel-header">
+                  <span class="panel-title">👥 Find Student Teammates for Hackathons</span>
+                  <select class="filter-select" id="filter-team-role">
+                    <option value="all">All Roles</option>
+                    <option value="Frontend">Frontend / UI</option>
+                    <option value="Backend">Backend / ML</option>
+                    <option value="Hardware">Hardware / IoT</option>
+                    <option value="Cyber">Cybersecurity</option>
+                  </select>
+                </div>
+                <div class="cards-grid" id="team-members-container" style="grid-template-columns: 1fr;">
+                  <!-- Injected via JavaScript -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Col: Apply as Member -->
+            <div>
+              <div class="panel">
+                <div class="panel-header">
+                  <span class="panel-title">📢 Apply to Team Pool</span>
+                </div>
+                <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;">
+                  List your profile so team leaders participating in SIH, GDSC, or ETHIndia can invite you to their squad.
+                </p>
+                <form id="form-apply-team">
+                  <div class="form-group">
+                    <label class="form-label">Preferred Team Role</label>
+                    <input type="text" class="form-input" id="team-apply-role" value="Full-Stack Web & Python Member" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Experience & Hackathon History</label>
+                    <textarea class="form-textarea" id="team-apply-exp" rows="3" placeholder="Tell team leads about your experience, past hackathons or projects...">3rd year CS student. Built 2 projects with Python and JavaScript. Dedicated 20+ hours for weekend hackathons.</textarea>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">GitHub or Portfolio URL</label>
+                    <input type="text" class="form-input" id="team-apply-github" value="github.com/dhairya-dev">
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    Publish My Profile to Squad Pool 🚀
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 10: PROGRESS TRACKER
+             ========================================== -->
+        <section class="view-section" id="view-progress">
+          <div class="dashboard-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-title">📈 Your Skill Proficiency Breakdown</span>
+              </div>
+              <div id="progress-skills-container">
+                <!-- Injected via JavaScript -->
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-title">📋 Opportunity Applications Tracker</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 14px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #f8fafc; border: 1px solid var(--border-color); border-radius: 6px;">
+                  <span>🏆 Hackathons Applied</span>
+                  <strong id="prog-count-hacks" style="font-size: 16px; color: var(--primary);">0</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #f8fafc; border: 1px solid var(--border-color); border-radius: 6px;">
+                  <span>💼 Internships Applied</span>
+                  <strong id="prog-count-interns" style="font-size: 16px; color: var(--success);">0</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #f8fafc; border: 1px solid var(--border-color); border-radius: 6px;">
+                  <span>🏢 Jobs Applied</span>
+                  <strong id="prog-count-jobs" style="font-size: 16px; color: #4338ca;">0</strong>
+                </div>
+              </div>
+
+              <div style="margin-top: 20px; padding: 14px; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 6px;">
+                <strong style="color: #9a3412; font-size: 13px;">🔥 Consistency Milestone:</strong>
+                <p style="font-size: 12.5px; color: #9a3412; margin-top: 4px;">
+                  You have maintained a 7-day learning streak. Complete 3 more assessments to unlock the "Hackathon Veteran" badge!
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 11: AI PROJECT CHOOSER
+             ========================================== -->
+        <section class="view-section" id="view-projectchooser">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">💡 AI Project Blueprint Architect</span>
+              <span style="font-size: 12.5px; color: var(--text-muted);">
+                Generate custom project ideas tailored to your skill gaps and target hackathons
+              </span>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label">Project Difficulty</label>
+                <select class="form-select" id="proj-diff-select">
+                  <option value="Beginner">Beginner (1st - 2nd Year)</option>
+                  <option value="Intermediate" selected>Intermediate (Hackathon Ready)</option>
+                  <option value="Advanced">Advanced (Full-Stack + ML)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Time Available</label>
+                <select class="form-select" id="proj-time-select">
+                  <option value="1 Weekend">1 Weekend Sprint</option>
+                  <option value="2 Weeks" selected>2 Weeks</option>
+                  <option value="1 Month">1 Month</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Target Goal</label>
+                <select class="form-select" id="proj-goal-select">
+                  <option value="Hackathon Winner" selected>Win Hackathons (SIH / GDSC)</option>
+                  <option value="Resume Booster">Resume Booster for Internships</option>
+                  <option value="Open Source Showcase">Open Source Project</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end;">
+              <button class="btn btn-primary" id="btn-generate-project">
+                Generate Custom Blueprint 🚀
+              </button>
+            </div>
+
+            <div id="project-plan-output">
+              <!-- Injected via JavaScript -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 12: AI ASSISTANT & ROADMAP
+             ========================================== -->
+        <section class="view-section" id="view-assistant">
+          <div class="dashboard-grid">
+            <!-- Left: Chatbot -->
+            <div>
+              <div class="chat-window">
+                <div class="panel-header" style="padding: 12px 16px; margin-bottom: 0; background: #f8fafc;">
+                  <span class="panel-title">🤖 Student Career & Hackathon Advisor</span>
+                  <span class="tag tag-matched">Online</span>
+                </div>
+                <div class="chat-messages" id="chat-messages-container">
+                  <div class="chat-bubble bot">
+                    Hello! I'm your Opportunity Radar AI Advisor. I'm tailored to your profile (Python, HTML, CSS, Git). What would you like guidance on today?
+                  </div>
+                </div>
+
+                <!-- Quick suggestion chips -->
+                <div style="padding: 8px 14px; display: flex; gap: 6px; flex-wrap: wrap; background: #ffffff; border-top: 1px solid var(--border-color);">
+                  <span class="pill-item ai-prompt-chip" style="font-size: 11px;">How to win SIH 2026?</span>
+                  <span class="pill-item ai-prompt-chip" style="font-size: 11px;">How to prepare for Microsoft Internship?</span>
+                  <span class="pill-item ai-prompt-chip" style="font-size: 11px;">What scholarships am I eligible for?</span>
+                </div>
+
+                <div class="chat-input-area">
+                  <input type="text" class="form-input" id="chat-input-text" placeholder="Ask about skill gaps, hackathon preparation, or interview roadmaps...">
+                  <button class="btn btn-primary" id="btn-send-chat">Send</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Dynamic 12-Week Roadmap -->
+            <div>
+              <div class="panel">
+                <div class="panel-header">
+                  <span class="panel-title">🗺️ 12-Week Full-Stack & Hackathon Roadmap</span>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 14px;">
+                  <div style="border-left: 3px solid var(--success); padding-left: 10px;">
+                    <strong style="font-size: 13px; color: var(--success);">Weeks 1 - 3: Foundations & Backend</strong>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+                      Master Python Flask, REST APIs, and SQL relational databases. Build a CRUD application with authentication.
+                    </p>
+                  </div>
+
+                  <div style="border-left: 3px solid var(--primary); padding-left: 10px;">
+                    <strong style="font-size: 13px; color: var(--primary);">Weeks 4 - 6: Modern Frontend & State</strong>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+                      Deep-dive into JavaScript ES6+, DOM manipulation, and React component workflows. Connect frontend to Flask backend.
+                    </p>
+                  </div>
+
+                  <div style="border-left: 3px solid #6366f1; padding-left: 10px;">
+                    <strong style="font-size: 13px; color: #6366f1;">Weeks 7 - 9: Hackathon Simulation Sprint</strong>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+                      Form a team on Team Matcher, brainstorm SIH problem statements, and build a working MVP in 48 hours.
+                    </p>
+                  </div>
+
+                  <div style="border-left: 3px solid var(--warning); padding-left: 10px;">
+                    <strong style="font-size: 13px; color: var(--warning);">Weeks 10 - 12: Internship Applications & DSA</strong>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+                      Solve 50 curated LeetCode/CodeChef problems and apply to Microsoft, Razorpay, and Zepto internships.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 13: ADMIN CONSOLE
+             ========================================== -->
+        <section class="view-section" id="view-admin">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">⚙️ Opportunity Radar Management Console</span>
+              <button class="btn btn-primary" id="btn-add-opp-admin">+ Add New Opportunity</button>
+            </div>
+            <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px;">
+              Admin changes update local storage instantly and propagate live into student feeds.
+            </p>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Opportunity Name</th>
+                  <th>Organizer</th>
+                  <th>Mode</th>
+                  <th>Prize Pool</th>
+                  <th>Deadline</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-opp-table-body">
+                <!-- Injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       FLOATING COMPARE BAR
+       ========================================== -->
+  <div class="compare-action-bar" id="compare-action-bar" style="display: none;">
+    <span class="compare-count" id="compare-selected-count">0 Hackathons Selected</span>
+    <button class="btn btn-sm btn-primary" id="btn-open-compare-modal">Compare Side-by-Side ⚖️</button>
+    <button class="btn btn-sm btn-secondary" id="btn-clear-compare">Clear Selection</button>
+  </div>
+
+  <!-- ==========================================
+       MODAL 1: SIGN IN (STUDENT & ADMIN)
+       ========================================== -->
+  <div class="modal-overlay" id="modal-auth">
+    <div class="modal-box modal-signin-box">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 20px;">🔐</span>
+          <h3 class="modal-title" id="auth-modal-title">Sign In to Opportunity Radar</h3>
+        </div>
+        <button class="modal-close" onclick="UI.closeAllModals()">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 24px;">
+        <!-- Auth Role Tabs -->
+        <div class="auth-role-tabs" id="auth-tabs-container">
+          <button type="button" class="auth-role-tab active" id="tab-btn-student" onclick="UI.switchAuthTab('student')">
+            👨‍🎓 Student Sign In
+          </button>
+          <button type="button" class="auth-role-tab" id="tab-btn-admin" onclick="UI.switchAuthTab('admin')">
+            ⚙️ Admin Portal
+          </button>
+        </div>
+
+        <!-- Student Sign In Form -->
+        <form id="form-student-signin-tab" onsubmit="UI.handleStudentSignIn(event)">
+          <div class="form-group">
+            <label class="form-label">College Email or Mobile Number</label>
+            <input type="text" class="form-input" id="signin-identifier" placeholder="e.g. dhairya@nit.edu or 9876543210" value="dhairya@nit.edu" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password or 4-Digit Security Code</label>
+            <input type="password" class="form-input" id="signin-passcode" placeholder="Enter password (default: student123)" value="student123" required>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 12.5px;">
+            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text-muted);">
+              <input type="checkbox" checked style="accent-color: #0d9488;"> Remember session
+            </label>
+            <a href="#" style="color: #0d9488; font-weight: 700; text-decoration: none; cursor: pointer;" onclick="UI.startForgotPasswordFlow(); return false;">
+              Forgot Password?
+            </a>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-weight: 700; border-radius: 10px; background: #0d9488; border: none;">
+            Sign In as Student 🚀
+          </button>
+        </form>
+
+        <!-- Admin Sign In Form (Hidden by default) -->
+        <form id="form-admin-signin-tab" onsubmit="UI.handleAdminTabSignIn(event)" style="display: none;">
+          <div class="form-group">
+            <label class="form-label">Administrator Email</label>
+            <input type="email" class="form-input" id="tab-admin-email" value="admin@radar.edu" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Admin Security Key</label>
+            <input type="password" class="form-input" id="tab-admin-password" value="admin123" required>
+          </div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
+            Default Credentials: <code>admin@radar.edu</code> / <code>admin123</code>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-weight: 700; border-radius: 10px; background: #0f172a; border: none;">
+            Authenticate Admin Console 🔑
+          </button>
+        </form>
+
+        <!-- FORGOT PASSWORD / EMAIL VERIFICATION FLOW -->
+        <div id="view-forgot-password" style="display: none;">
+          <!-- STEP 1: Enter Registered Email -->
+          <div id="fp-step-1">
+            <div class="fp-header-stepper">
+              <span class="fp-step-kicker">STEP 1 OF 3 • IDENTITY VERIFICATION</span>
+            </div>
+            <h4 class="fp-step-title">Reset Your Password</h4>
+            <p class="fp-step-desc">
+              Enter the email address registered with your student profile. We will send a 6-digit verification code to verify your identity.
+            </p>
+            <form onsubmit="UI.handleFpSendCode(event)">
+              <div class="form-group">
+                <label class="form-label">Registered Student Email</label>
+                <input type="email" class="form-input" id="fp-email-input" placeholder="e.g. dhairya@nit.edu" required autocomplete="email">
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-weight: 700; border-radius: 10px; background: #0d9488; border: none; margin-top: 6px;">
+                Send Verification Code 📧
+              </button>
+              <div style="text-align: center; margin-top: 14px;">
+                <a href="#" class="fp-back-link" onclick="UI.cancelForgotPasswordFlow(); return false;">
+                  ← Back to Sign In
+                </a>
+              </div>
+            </form>
+          </div>
+
+          <!-- STEP 2: Email Verification Code (OTP) -->
+          <div id="fp-step-2" style="display: none;">
+            <div class="fp-header-stepper">
+              <span class="fp-step-kicker">STEP 2 OF 3 • EMAIL VERIFICATION</span>
+            </div>
+            <h4 class="fp-step-title">Enter Verification Code</h4>
+            <p class="fp-step-desc">
+              A 6-digit verification code has been dispatched to <strong id="fp-target-email" style="color: #0f172a;">dhairya@nit.edu</strong>.
+            </p>
+
+            <!-- Simulated Email Delivery Card -->
+            <div class="fp-email-preview-card">
+              <div class="fp-email-preview-top">
+                <span class="fp-email-sender-tag">
+                  <span>📬</span> Opportunity Radar Security &lt;security@radar.edu&gt;
+                </span>
+                <span class="fp-email-live-badge">Delivered to Inbox</span>
+              </div>
+              <div class="fp-email-preview-body">
+                Your one-time password reset verification code:
+              </div>
+              <div class="fp-code-display-wrap">
+                <span class="fp-code-pill" id="fp-simulated-code-badge">749201</span>
+                <button type="button" class="btn-autofill-code" onclick="UI.handleFpAutoFillCode()">
+                  <span>⚡</span> Auto-Fill Code
+                </button>
+              </div>
+            </div>
+
+            <form onsubmit="UI.handleFpVerifyCode(event)">
+              <div class="form-group">
+                <label class="form-label" style="text-align: center; display: block;">Enter 6-Digit Code</label>
+                <input type="text" class="form-input fp-code-input-lg" id="fp-code-input" maxlength="6" placeholder="------" required autocomplete="one-time-code">
+              </div>
+
+              <div class="fp-resend-row">
+                <span>Didn't receive code?</span>
+                <div>
+                  <span id="fp-timer-count" style="color: #94a3b8; font-size: 12px;">(Resend in 45s)</span>
+                  <a href="#" id="fp-resend-btn" class="fp-resend-link" style="display: none;" onclick="UI.handleFpResendCode(); return false;">
+                    Resend Code 🔄
+                  </a>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-weight: 700; border-radius: 10px; background: #0d9488; border: none; margin-top: 14px;">
+                Verify Code &amp; Continue →
+              </button>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px;">
+                <a href="#" class="fp-back-link" style="margin-top: 0;" onclick="UI.showForgotPasswordStep(1); return false;">
+                  ← Change Email
+                </a>
+                <a href="#" class="fp-back-link" style="margin-top: 0;" onclick="UI.cancelForgotPasswordFlow(); return false;">
+                  Cancel
+                </a>
+              </div>
+            </form>
+          </div>
+
+          <!-- STEP 3: Set New Password -->
+          <div id="fp-step-3" style="display: none;">
+            <div class="fp-header-stepper">
+              <span class="fp-step-kicker">STEP 3 OF 3 • NEW CREDENTIALS</span>
+            </div>
+            <h4 class="fp-step-title">Set New Password</h4>
+            <p class="fp-step-desc">
+              Your identity has been verified via email! Create a new password for your student profile.
+            </p>
+
+            <form onsubmit="UI.handleFpResetPassword(event)">
+              <div class="form-group">
+                <label class="form-label">New Password</label>
+                <input type="password" class="form-input" id="fp-new-password" placeholder="At least 6 characters" required autocomplete="new-password">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Confirm New Password</label>
+                <input type="password" class="form-input" id="fp-confirm-password" placeholder="Re-enter your password" required autocomplete="new-password">
+              </div>
+
+              <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 12px; color: #64748b;">
+                <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+                  <span style="color: #10b981;">✓</span> Password length must be at least 6 characters
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <span style="color: #10b981;">✓</span> Automatically secures your student session
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-weight: 700; border-radius: 10px; background: #0d9488; border: none;">
+                Reset Password &amp; Sign In 🚀
+              </button>
+
+              <div style="text-align: center; margin-top: 14px;">
+                <a href="#" class="fp-back-link" onclick="UI.cancelForgotPasswordFlow(); return false;">
+                  ← Back to Sign In
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Switch to 5-Step Registration -->
+        <div class="auth-footer-prompt">
+          <span>New student to Opportunity Radar?</span>
+          <a href="#" class="auth-link-register" onclick="UI.closeAllModals(); UI.openOnboardingWizard(); return false;">
+            Start 5-Step Student Onboarding →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL: CHANGE PASSWORD (LOGGED IN)
+       ========================================== -->
+  <div class="modal-overlay" id="modal-change-password">
+    <div class="modal-box modal-signin-box">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 20px;">🔑</span>
+          <h3 class="modal-title">Change Account Password</h3>
+        </div>
+        <button class="modal-close" onclick="UI.closeChangePasswordModal()">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 24px;">
+        <form id="form-change-password" onsubmit="UI.handleChangePassword(event)">
+          <div class="form-group">
+            <label class="form-label">Current Password</label>
+            <input type="password" class="form-input" id="cp-current-password" placeholder="Enter current password" required autocomplete="current-password">
+            <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 4px;">
+              Default demo password is <code>student123</code>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">New Password</label>
+            <input type="password" class="form-input" id="cp-new-password" placeholder="At least 6 characters" required autocomplete="new-password">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm New Password</label>
+            <input type="password" class="form-input" id="cp-confirm-password" placeholder="Re-enter new password" required autocomplete="new-password">
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+            <button type="button" class="btn btn-secondary" onclick="UI.closeChangePasswordModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary" style="background: #0d9488; border: none; font-weight: 700;">Save New Password</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 2: 5-STEP STUDENT ONBOARDING WIZARD
+       (Matches Screenshots Step 1 to Step 5)
+       ========================================== -->
+  <div class="modal-overlay" id="modal-profile-wizard">
+    <div class="modal-box modal-onboarding-box">
+      <!-- Onboarding Top Header -->
+      <div class="onboarding-header-wrapper">
+        <div class="onboarding-header-left">
+          <span class="onboarding-kicker" id="ob-kicker">STUDENT ONBOARDING • STEP 1 OF 5</span>
+          <h2 class="onboarding-title" id="ob-title">Personal Details</h2>
+        </div>
+        <div class="onboarding-header-right">
+          <span class="onboarding-percent" id="ob-percent">20% Completed</span>
+          <button class="modal-close" style="position: static; margin-left: 12px; font-size: 24px;">&times;</button>
+        </div>
+      </div>
+
+      <!-- Segmented Step Progress Bar with 5 tabs -->
+      <div class="onboarding-stepper">
+        <div class="onboarding-step-seg active" data-step="1" onclick="UI.goToOnboardingStep(1)">
+          <div class="seg-bar"></div>
+          <div class="seg-info">
+            <span class="seg-icon">👤</span>
+            <span class="seg-text">Personal</span>
+          </div>
+        </div>
+        <div class="onboarding-step-seg" data-step="2" onclick="UI.goToOnboardingStep(2)">
+          <div class="seg-bar"></div>
+          <div class="seg-info">
+            <span class="seg-icon">🎓</span>
+            <span class="seg-text">Academic</span>
+          </div>
+        </div>
+        <div class="onboarding-step-seg" data-step="3" onclick="UI.goToOnboardingStep(3)">
+          <div class="seg-bar"></div>
+          <div class="seg-info">
+            <span class="seg-icon">&lt;/&gt;</span>
+            <span class="seg-text">Skills</span>
+          </div>
+        </div>
+        <div class="onboarding-step-seg" data-step="4" onclick="UI.goToOnboardingStep(4)">
+          <div class="seg-bar"></div>
+          <div class="seg-info">
+            <span class="seg-icon">♡</span>
+            <span class="seg-text">Interests</span>
+          </div>
+        </div>
+        <div class="onboarding-step-seg" data-step="5" onclick="UI.goToOnboardingStep(5)">
+          <div class="seg-bar"></div>
+          <div class="seg-info">
+            <span class="seg-icon">🎯</span>
+            <span class="seg-text">Goals</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Onboarding Form Body Card -->
+      <div class="onboarding-body-card">
+        <!-- STEP 1: Personal Details -->
+        <div class="ob-step-pane active" id="ob-pane-1">
+          <div class="ob-form-grid-2">
+            <div class="ob-field-group">
+              <label class="ob-label">Full Name</label>
+              <input type="text" class="ob-input" id="ob-input-name" placeholder="Dhairya" value="Dhairya">
+            </div>
+            <div class="ob-field-group">
+              <label class="ob-label">Age</label>
+              <input type="number" class="ob-input" id="ob-input-age" placeholder="20" value="20">
+            </div>
+            <div class="ob-field-group">
+              <label class="ob-label">Email Address</label>
+              <input type="email" class="ob-input" id="ob-input-email" placeholder="dhairya@nit.edu" value="dhairya@nit.edu">
+            </div>
+            <div class="ob-field-group">
+              <label class="ob-label">Phone Number</label>
+              <input type="tel" class="ob-input" id="ob-input-phone" placeholder="+91 9876543210" value="+91 9876543210">
+            </div>
+            <div class="ob-field-group" id="ob-group-password">
+              <label class="ob-label">Password</label>
+              <input type="password" class="ob-input" id="ob-input-password" placeholder="At least 6 characters" autocomplete="new-password">
+            </div>
+            <div class="ob-field-group" id="ob-group-password-confirm">
+              <label class="ob-label">Confirm Password</label>
+              <input type="password" class="ob-input" id="ob-input-password-confirm" placeholder="Re-enter your password" autocomplete="new-password">
+            </div>
+            <div class="ob-field-group">
+              <label class="ob-label">Gender</label>
+              <select class="ob-select" id="ob-input-gender">
+                <option value="Male" selected>Male</option>
+                <option value="Female">Female</option>
+                <option value="Non-Binary">Non-Binary</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+              </select>
+            </div>
+            <div class="ob-field-group">
+              <label class="ob-label">City</label>
+              <input type="text" class="ob-input" id="ob-input-city" placeholder="New Delhi" value="New Delhi">
+            </div>
+            <div class="ob-field-group">
+              <label class="ob-label">State</label>
+              <input type="text" class="ob-input" id="ob-input-state" placeholder="Delhi" value="Delhi">
+            </div>
+            <div class="ob-field-group">
+              <label class="ob-label">Country</label>
+              <input type="text" class="ob-input" id="ob-input-country" placeholder="India" value="India">
+            </div>
+          </div>
+          <div class="ob-pane-actions justify-between">
+            <span id="ob-already-account-prompt" style="font-size: 13px; color: var(--text-muted);">
+              Already have an account? <a href="#" style="color: #0d9488; font-weight: 700; text-decoration: none;" onclick="UI.closeAllModals(); UI.openSignInModal(); return false;">Sign In here →</a>
+            </span>
+            <button type="button" class="btn-ob-primary" onclick="UI.goToOnboardingStep(2)">
+              <span>Continue</span>
+              <span class="ob-arrow">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Academic Background -->
+        <div class="ob-step-pane" id="ob-pane-2" style="display: none;">
+          <div class="ob-form-grid-2">
+            <div class="ob-field-group">
+              <label class="ob-label">Degree</label>
+              <select class="ob-select" id="ob-input-degree">
+                <option value="B.Tech" selected>B.Tech</option>
+                <option value="B.E.">B.E.</option>
+                <option value="BCA">BCA</option>
+                <option value="B.Sc Computer Science">B.Sc Computer Science</option>
+                <option value="M.Tech">M.Tech</option>
+                <option value="MCA">MCA</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="ob-field-group">
+              <label class="ob-label">Branch / Specialization</label>
+              <input type="text" class="ob-input" id="ob-input-branch" placeholder="Computer Science and Engineering" value="Computer Science and Engineering">
+            </div>
+            <div class="ob-field-group col-span-2">
+              <label class="ob-label">College / University</label>
+              <input type="text" class="ob-input" id="ob-input-college" placeholder="Delhi Technological University (DTU)" value="Delhi Technological University (DTU)">
+            </div>
+            <div class="ob-field-group">
+              <label class="ob-label">Current Year</label>
+              <select class="ob-select" id="ob-input-academic-year">
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year" selected>3rd Year</option>
+                <option value="4th Year">4th Year (Final)</option>
+              </select>
+            </div>
+            <div class="ob-field-group">
+              <label class="ob-label">Semester</label>
+              <select class="ob-select" id="ob-input-semester">
+                <option value="1st Semester">1st Semester</option>
+                <option value="2nd Semester">2nd Semester</option>
+                <option value="3rd Semester">3rd Semester</option>
+                <option value="4th Semester">4th Semester</option>
+                <option value="5th Semester" selected>5th Semester</option>
+                <option value="6th Semester">6th Semester</option>
+                <option value="7th Semester">7th Semester</option>
+                <option value="8th Semester">8th Semester</option>
+              </select>
+            </div>
+            <div class="ob-field-group">
+              <label class="ob-label">Graduation Year</label>
+              <input type="number" class="ob-input" id="ob-input-grad-year" placeholder="2027" value="2027">
+            </div>
+            <div class="ob-field-group">
+              <label class="ob-label">Current CGPA (out of 10)</label>
+              <input type="text" class="ob-input" id="ob-input-cgpa" placeholder="8.4" value="8.4">
+            </div>
+            <div class="ob-field-group">
+              <label class="ob-label">10th Percentage (%)</label>
+              <input type="text" class="ob-input" id="ob-input-10th" placeholder="92.4" value="92.4">
+            </div>
+            <div class="ob-field-group">
+              <label class="ob-label">12th Percentage (%)</label>
+              <input type="text" class="ob-input" id="ob-input-12th" placeholder="89.6" value="89.6">
+            </div>
+          </div>
+          <div class="ob-pane-actions justify-between">
+            <button type="button" class="btn-ob-secondary" onclick="UI.goToOnboardingStep(1)">
+              <span>← Back</span>
+            </button>
+            <button type="button" class="btn-ob-primary" onclick="UI.goToOnboardingStep(3)">
+              <span>Continue</span>
+              <span class="ob-arrow">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Current Technical Skills -->
+        <div class="ob-step-pane" id="ob-pane-3" style="display: none;">
+          <p class="ob-step-desc">
+            What skills do you currently have? Choose your proficiency and select from categories below or type a custom skill.
+          </p>
+
+          <!-- Active Skills List -->
+          <div class="ob-active-skills-box">
+            <span class="ob-active-skills-title" id="ob-active-skills-title">YOUR ACTIVE SKILLS (4):</span>
+            <div class="ob-active-skills-list" id="ob-active-skills-tags">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Default Proficiency Selector -->
+          <div class="ob-proficiency-row">
+            <span class="ob-label-inline">Default Proficiency:</span>
+            <div class="ob-proficiency-pills" id="ob-prof-selector">
+              <span class="prof-pill" data-prof="Beginner" onclick="UI.setOnboardingDefaultProficiency('Beginner')">Beginner</span>
+              <span class="prof-pill active" data-prof="Intermediate" onclick="UI.setOnboardingDefaultProficiency('Intermediate')">Intermediate</span>
+              <span class="prof-pill" data-prof="Advanced" onclick="UI.setOnboardingDefaultProficiency('Advanced')">Advanced</span>
+              <span class="prof-pill" data-prof="Expert" onclick="UI.setOnboardingDefaultProficiency('Expert')">Expert</span>
+            </div>
+          </div>
+
+          <!-- Add Custom Skill Row -->
+          <div class="ob-search-skill-row">
+            <input type="text" class="ob-input" id="ob-custom-skill-text" placeholder="Search or add skill (e.g. Python, Flask, React)...">
+            <button type="button" class="btn-ob-custom-add" onclick="UI.addCustomOnboardingSkill()">+ Add Custom</button>
+          </div>
+
+          <!-- Skill Catalog -->
+          <div class="ob-catalog-box">
+            <span class="ob-label" style="margin-bottom: 8px; display: block;">AVAILABLE SKILL CATALOG:</span>
+            <div class="ob-catalog-pills" id="ob-catalog-list">
+              <!-- Catalog items rendered via JS -->
+            </div>
+          </div>
+
+          <div class="ob-pane-actions justify-between">
+            <button type="button" class="btn-ob-secondary" onclick="UI.goToOnboardingStep(2)">
+              <span>← Back</span>
+            </button>
+            <button type="button" class="btn-ob-primary" onclick="UI.goToOnboardingStep(4)">
+              <span>Continue</span>
+              <span class="ob-arrow">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Career Interests & Domains -->
+        <div class="ob-step-pane" id="ob-pane-4" style="display: none;">
+          <p class="ob-step-desc">
+            What areas and technology domains excite you the most? (Select multiple)
+          </p>
+
+          <div class="ob-selection-grid-3" id="ob-interests-grid">
+            <!-- 16 selectable domain cards rendered via JS -->
+          </div>
+
+          <div class="ob-pane-actions justify-between">
+            <button type="button" class="btn-ob-secondary" onclick="UI.goToOnboardingStep(3)">
+              <span>← Back</span>
+            </button>
+            <button type="button" class="btn-ob-primary" onclick="UI.goToOnboardingStep(5)">
+              <span>Continue</span>
+              <span class="ob-arrow">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 5: Target Goals & Aspirations -->
+        <div class="ob-step-pane" id="ob-pane-5" style="display: none;">
+          <p class="ob-step-desc">
+            What are your current career readiness goals?
+          </p>
+
+          <div class="ob-selection-grid-2" id="ob-goals-grid">
+            <!-- 14 selectable goal cards rendered via JS -->
+          </div>
+
+          <div class="ob-field-group" style="margin-top: 14px;">
+            <label class="ob-label">Custom Career Aspiration (Optional)</label>
+            <input type="text" class="ob-input" id="ob-custom-aspiration-input" placeholder="Lead a winning national hackathon team and land an AI Engineer internship." value="Lead a winning national hackathon team and land an AI Engineer internship.">
+          </div>
+
+          <!-- Step 5: High-Visibility AI Calibration Launch Banner -->
+          <div class="ob-calibration-launch-banner">
+            <div class="ob-cal-badge-pill">
+              <span class="ob-cal-sparkle">✨</span>
+              <span>LIVE AI SKILL CALIBRATION READY</span>
+            </div>
+            <div class="ob-cal-row">
+              <div class="ob-cal-text">
+                <h4 class="ob-cal-title">Calibrate Profile &amp; Unlock All Features</h4>
+                <p class="ob-cal-desc">Runs deterministic matching across 40+ hackathons, internships, jobs &amp; scholarships, then opens the complete Opportunity section.</p>
+              </div>
+              <button type="button" class="btn-ob-calibrate-primary" onclick="UI.completeOnboardingAndCalibrateToOpportunities()" title="Run Profile Calibration and Open Opportunity Section">
+                <span>🎯 Calibrate &amp; View All Features</span>
+                <span class="ob-arrow">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ob-pane-actions justify-between">
+            <button type="button" class="btn-ob-secondary" onclick="UI.goToOnboardingStep(4)">
+              <span>← Back</span>
+            </button>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <button type="button" class="btn-ob-secondary" onclick="UI.completeOnboardingAndCalibrate()" title="Preview full profile calibration and heuristic breakdown">
+                <span>📊 View Calibration Breakdown</span>
+              </button>
+              <button type="button" class="btn-ob-primary btn-ob-proceed" onclick="UI.completeOnboardingAndCalibrateToOpportunities()" title="Calibrate Profile and Open Opportunity Section where all features are listed">
+                <span>✨ Calibrate &amp; Open Opportunity Section 🚀</span>
+                <span class="ob-arrow">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 3: CALIBRATION RESULTS
+       ========================================== -->
+  <div class="modal-overlay" id="modal-calibration-results">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Profile Calibration</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-calibration-body">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 4: HACKATHON DETAILS & GAP RESOLVER
+       ========================================== -->
+  <div class="modal-overlay" id="modal-hackathon-details">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">Hackathon Deep-Dive & Gap Analysis</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-hackathon-body">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 5: HACKATHON COMPARISON
+       ========================================== -->
+  <div class="modal-overlay" id="modal-hackathon-compare">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">Hackathon Comparison & Fit Assessment</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-compare-body">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 6: MOCK TEST & IN-BUILT CODE EDITOR
+       ========================================== -->
+  <div class="modal-overlay" id="modal-mock-test">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <h3 class="modal-title">AI Assessment Session</h3>
+          <span id="test-progress-text" style="font-size: 12.5px; color: var(--text-muted);">Question 1 of 3</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div class="test-timer" id="test-timer-display">05:00</div>
+          <button class="modal-close">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modal-test-body">
+        <div id="test-question-container">
+          <!-- Injected via JavaScript -->
+        </div>
+      </div>
+      <div class="modal-footer" id="modal-test-footer">
+        <button class="btn btn-secondary" id="btn-test-prev" onclick="UI.prevTestQuestion()" style="display: none;">← Previous</button>
+        <button class="btn btn-secondary" id="btn-test-next" onclick="UI.nextTestQuestion()">Next Question →</button>
+        <button class="btn btn-primary" id="btn-test-submit" onclick="UI.submitMockTest()" style="display: none;">Submit Assessment ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 7: ADMIN LOGIN
+       ========================================== -->
+  <div class="modal-overlay" id="modal-admin-login">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Admin Console Access</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-admin-login">
+          <div class="form-group">
+            <label class="form-label">Administrator Email</label>
+            <input type="email" class="form-input" id="admin-email" value="admin@radar.edu" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" id="admin-password" value="admin123" required>
+          </div>
+          <div style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 12px;">
+            System Credentials: <code>admin@radar.edu</code> / <code>admin123</code>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Authenticate as Admin 🔑
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 8: ADMIN ADD OPPORTUNITY
+       ========================================== -->
+  <div class="modal-overlay" id="modal-add-opportunity">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Publish New Opportunity</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-add-opportunity">
+          <div class="form-group">
+            <label class="form-label">Opportunity Name</label>
+            <input type="text" class="form-input" id="add-opp-name" placeholder="e.g. National Student Web3 Cup" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Organizer / Entity</label>
+              <input type="text" class="form-input" id="add-opp-org" placeholder="e.g. AICTE / IIT Delhi" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mode</label>
+              <select class="form-select" id="add-opp-mode">
+                <option value="Online">Online</option>
+                <option value="Offline">Offline</option>
+                <option value="Hybrid">Hybrid</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Deadline</label>
+              <input type="date" class="form-input" id="add-opp-deadline" value="2026-10-30" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Prize Pool / Stipend</label>
+              <input type="text" class="form-input" id="add-opp-prize" placeholder="e.g. ₹2,50,000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Required Skills (Comma separated)</label>
+            <input type="text" class="form-input" id="add-opp-skills" placeholder="Python, React, SQL, Git" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Publish to Live Student Feeds 🚀
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Action Button: Ask SkillBridge AI -->
+  <button class="floating-ai-advisor-btn" onclick="UI.navigateTo('assistant')" title="Ask SkillBridge AI Assistant">
+    <span class="floating-ai-ico">🤖</span>
+    <span>Ask SkillBridge AI</span>
+  </button>
+
+  <!-- Toast Notification Hub -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Opportunity Radar",
+  "description": "Discover hackathons, internships, jobs, scholarships, language concept mock tests, and AI developer roadmaps inspired by roadmap.sh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
